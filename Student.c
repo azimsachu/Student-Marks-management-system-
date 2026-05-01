@@ -5,11 +5,13 @@
 #define FILE_NAME "students.dat"
 #define MAX_STUDENTS 100
 
+
 typedef struct {
     int rollNumber;
     char name[50];
     float marks[3];
 } Student;
+
 
 void addStudent();
 void displayStudents();
@@ -51,8 +53,9 @@ int main() {
     return 0;
 }
 
+
 void addStudent() {
-    FILE *fp = fopen(FILE_NAME, "ab"); 
+    FILE *fp = fopen(FILE_NAME, "ab");
     if (fp == NULL) {
         printf("Error opening file!\n");
         return;
@@ -64,7 +67,7 @@ void addStudent() {
     scanf("%d", &s.rollNumber);
     
     printf("Enter Name: ");
-    scanf(" %[^\n]", s.name); // Read string with spaces until newline
+    scanf(" %[^\n]", s.name); 
     
     printf("Enter Marks for Subject 1: ");
     scanf("%f", &s.marks[0]);
@@ -75,15 +78,17 @@ void addStudent() {
     printf("Enter Marks for Subject 3: ");
     scanf("%f", &s.marks[2]);
 
-    // Write the structure directly to the file
+   
     fwrite(&s, sizeof(Student), 1, fp);
     fclose(fp);
     
     printf("Student record added successfully!\n");
 }
-file
+
+
 void displayStudents() {
-    FILE *fp = fopen(FILE_NAME, "rb");     if (fp == NULL) {
+    FILE *fp = fopen(FILE_NAME, "rb"); // Open in read-binary mode
+    if (fp == NULL) {
         printf("No records found. Please add some students first.\n");
         return;
     }
@@ -94,7 +99,7 @@ void displayStudents() {
     printf("%-10s %-20s %-10s %-10s %-10s\n", "Roll No", "Name", "Sub 1", "Sub 2", "Sub 3");
     printf("----------------------------------------------------------------\n");
     
-    // Read and print until end of file
+    
     while (fread(&s, sizeof(Student), 1, fp) == 1) {
         printf("%-10d %-20s %-10.2f %-10.2f %-10.2f\n", 
                s.rollNumber, s.name, s.marks[0], s.marks[1], s.marks[2]);
@@ -102,6 +107,7 @@ void displayStudents() {
     
     fclose(fp);
 }
+
 
 void generateRankList() {
     FILE *fp = fopen(FILE_NAME, "rb");
@@ -112,6 +118,7 @@ void generateRankList() {
 
     Student students[MAX_STUDENTS];
     int count = 0;
+
 
     while (fread(&students[count], sizeof(Student), 1, fp) == 1) {
         count++;
@@ -127,18 +134,22 @@ void generateRankList() {
         return;
     }
 
+    
     float totals[MAX_STUDENTS];
     for (int i = 0; i < count; i++) {
         totals[i] = students[i].marks[0] + students[i].marks[1] + students[i].marks[2];
     }
 
+   
     for (int i = 0; i < count - 1; i++) {
         for (int j = 0; j < count - i - 1; j++) {
             if (totals[j] < totals[j+1]) {
+               
                 float tempTotal = totals[j];
                 totals[j] = totals[j+1];
                 totals[j+1] = tempTotal;
-
+                
+               
                 Student tempStudent = students[j];
                 students[j] = students[j+1];
                 students[j+1] = tempStudent;
@@ -146,6 +157,7 @@ void generateRankList() {
         }
     }
 
+   
     printf("\n--- Rank List (Descending Order by Total Marks) ---\n");
     printf("%-5s %-10s %-20s %-15s\n", "Rank", "Roll No", "Name", "Total Marks");
     printf("----------------------------------------------------------\n");
